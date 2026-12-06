@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sensory Memories — Çok Duyulu Anı MVP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Sensory Memories</h1>
+      </div>
+      <p class="subtitle">Anılarını yaşadığın gibi hatırla: görerek, duyarak, kokusunu alarak.</p>
+    </header>
+
+    <section id="create-section" class="card glass">
+      <div class="section-header">
+        <h2>1. Anını Anlat</h2>
+        <span class="badge">Çok Duyulu Kart</span>
+      </div>
+
+      <form id="memory-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="title">Anı Başlığı *</label>
+            <input type="text" id="title" placeholder="Örn: Bozcaada'da Gün Batımı" required />
+          </div>
+          <div class="form-group">
+            <label for="location">Mekân / Şehir</label>
+            <input type="text" id="location" placeholder="Örn: Çanakkale" />
+          </div>
+          <div class="form-group">
+            <label for="date">Tarih</label>
+            <input type="date" id="date" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="story">Anını Anlat *</label>
+          <textarea id="story" rows="4" placeholder="O an neredeydin, neler hissettin, etrafta neler oluyordu?" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mood">Duygu (Mood)</label>
+            <select id="mood">
+              <option value="nostaljik">Nostaljik</option>
+              <option value="huzurlu">Huzurlu</option>
+              <option value="heyecanli">Heyecanlı</option>
+              <option value="melankolik">Melankolik</option>
+              <option value="neseli">Neşeli</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="intensity">Duygu Yoğunluğu: <span id="intensity-val">4</span>/5</label>
+            <input type="range" id="intensity" min="1" max="5" value="4" />
+          </div>
+
+          <div class="form-group">
+            <label for="sound">Ortam Sesi Katmanı</label>
+            <select id="sound">
+              <option value="dalga">Dalga Sesi</option>
+              <option value="yagmur">Yağmur Sesi</option>
+              <option value="kafe">Kafe Uğultusu</option>
+              <option value="orman">Orman Rüzgarı</option>
+              <option value="gece">Gece Sessizliği</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Koku Hafızası Etiketleri (Seç veya yaz)</label>
+          <div class="scent-chips" id="scent-chips">
+            <button type="button" class="chip" data-scent="Deniz Tuzu">Deniz Tuzu</button>
+            <button type="button" class="chip" data-scent="Yağmur Sonrası Toprak">Yağmur Sonrası Toprak</button>
+            <button type="button" class="chip" data-scent="Taze Kahve">Taze Kahve</button>
+            <button type="button" class="chip" data-scent="Çam Ormanı">Çam Ormanı</button>
+            <button type="button" class="chip" data-scent="Anne Yemeği">Anne Yemeği</button>
+            <button type="button" class="chip" data-scent="Odun Ateşi">Odun Ateşi</button>
+          </div>
+          <input type="text" id="custom-scent" placeholder="Eklemek istediğin başka bir koku (virgülle ayırabilirsin)..." />
+        </div>
+
+        <div class="form-group">
+          <label for="photo">Fotoğraf Ekle (İsteğe bağlı)</label>
+          <input type="file" id="photo" accept="image/*" />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Anıyı Görselleştir & Canlandır ✨</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="visualizer-section" class="visualizer-wrapper hidden">
+      <div class="visualizer-stage">
+        <canvas id="memory-canvas"></canvas>
+
+        <div class="stage-overlay">
+          <div class="stage-top">
+            <div class="stage-meta">
+              <span id="vis-location" class="meta-pill">Mekân</span>
+              <span id="vis-date" class="meta-pill">Tarih</span>
+              <span id="vis-mood" class="meta-pill mood-pill">Duygu</span>
+            </div>
+            <div class="stage-controls">
+              <button id="toggle-audio-btn" class="btn-glass">🔊 Sesi Durdur</button>
+              <button id="new-memory-btn" class="btn-glass">+ Yeni Anı</button>
+            </div>
+          </div>
+
+          <div class="stage-center">
+            <h2 id="vis-title">Anı Başlığı</h2>
+            <p id="vis-story">Anı metni burada görselleşecek...</p>
+          </div>
+
+          <div class="stage-bottom">
+            <div id="vis-scents" class="scent-tags"></div>
+            <div class="audio-wave" id="audio-indicator">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="archive-section">
+      <div class="section-header">
+        <h2>Anı Arşivi</h2>
+        <span id="memory-count" class="badge">0 Anı</span>
+      </div>
+      <div id="memory-list" class="memory-grid"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

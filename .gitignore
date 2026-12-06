@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.db
+media/
+benchmark_out/
+.pytest_cache/
+node_modules/
+frontend/.next/
+.DS_Store
+*.db-shm
+*.db-wal
+# Paylaşılan model rehberi (üçüncü taraf belgesi, repoya girmiyor)
+Egg Club x fal - Model Guide.pdf
+*.tsbuildinfo

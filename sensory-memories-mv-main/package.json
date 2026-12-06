@@ -1,0 +1,9 @@
+{
+  "name": "sensory-memories-mvp",
+  "version": "1.0.0",
+  "description": "Sensory Memories - Cok Duyulu Ani Platformu MVP",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

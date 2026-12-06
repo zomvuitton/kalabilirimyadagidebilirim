@@ -1,0 +1,49 @@
+[
+  {
+    "id": "mem-1796555867666",
+    "title": "Finaller",
+    "story": "Yağmurlu bir gündü ve finallere hazırlanmak için çok uykusuz kalmıştım. Erkenden uyanıp evden çıktım, kampüse gittim.",
+    "location": "Ankara",
+    "date": "2026-01-15",
+    "mood": "heyecanli",
+    "intensity": 4,
+    "scents": [],
+    "sound": "yagmur",
+    "imageData": null,
+    "visualTheme": {
+      "palette": [
+        "#2b1055",
+        "#7597de",
+        "#ff6a88"
+      ],
+      "particleType": "rain",
+      "tempo": "fast"
+    },
+    "createdAt": "2026-12-06T11:17:47.670Z"
+  },
+  {
+    "id": "demo-1",
+    "title": "Bozcaada'da Gün Batımı",
+    "story": "Akşamüstü rüzgarı hafifçe eserken sahilde oturduk. Tuzlu deniz kokusu ve uzaktan gelen dalga sesleri arasında zaman durmuş gibiydi.",
+    "location": "Bozcaada, Çanakkale",
+    "date": "2024-08-18",
+    "mood": "huzurlu",
+    "intensity": 4,
+    "scents": [
+      "Deniz Tuzu",
+      "Güneş Kremi"
+    ],
+    "sound": "dalga",
+    "imageData": null,
+    "visualTheme": {
+      "palette": [
+        "#0f2027",
+        "#203a43",
+        "#f7971e"
+      ],
+      "particleType": "waves",
+      "tempo": "slow"
+    },
+    "createdAt": "2026-12-06T11:15:25.918Z"
+  }
+]
